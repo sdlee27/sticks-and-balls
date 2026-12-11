@@ -32,7 +32,12 @@
     };
 
     const buttons = $$("[aria-label='Parts of a kendama'] button", section);
+    const svgParts = $$("[data-part]", section);
     const detail = $(".bg-card.p-6.shadow-paper", section);
+
+    svgParts.forEach(element => {
+      element.style.transition = "fill 180ms ease, stroke 180ms ease, filter 180ms ease";
+    });
 
     function selectPart(key) {
       const part = parts[key];
@@ -45,6 +50,18 @@
         button.classList.toggle("text-primary-foreground", active);
         button.classList.toggle("border-border", !active);
         button.classList.toggle("bg-card", !active);
+      });
+      svgParts.forEach(element => {
+        const active = element.dataset.part === key;
+        const isStringHitArea = element.classList.contains("stroke-transparent");
+        element.style.fill = active && !isStringHitArea && element.getAttribute("fill") !== "none"
+          ? "#e5a451"
+          : "";
+        element.style.stroke = active && !isStringHitArea ? "#c84e35" : "";
+        element.style.strokeWidth = active && !isStringHitArea ? "3" : "";
+        element.style.filter = active && !isStringHitArea
+          ? "drop-shadow(0 0 4px rgba(200, 78, 53, 0.65))"
+          : "";
       });
       if (detail) {
         const label = $("p", detail);
@@ -61,7 +78,7 @@
       const key = Object.keys(mapToButton).find(k => mapToButton[k] === button.textContent.trim());
       if (key) selectPart(key);
     }));
-    $$("[data-part]", section).forEach(part => part.addEventListener("click", () => selectPart(part.dataset.part)));
+    svgParts.forEach(part => part.addEventListener("click", () => selectPart(part.dataset.part)));
     selectPart("tama");
   }
 
