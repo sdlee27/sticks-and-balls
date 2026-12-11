@@ -464,7 +464,19 @@
   }
 
   function initContent() {
-    setText("#intro h2", "The kendama connects motion, timing, and tradition");
+    setText("#top p.mt-6", "A student interview project exploring why kendama seems to catch on more with younger high school students than with juniors and seniors.");
+    setText("#intro h2", "Why are kendamas more popular with younger students?");
+    const introduction = $$("#intro .space-y-5 > p");
+    if (introduction[0]) {
+      introduction[0].textContent = "This project explores why kendamas seem more popular with younger high school students than with juniors and seniors.";
+    }
+    if (introduction[1]) {
+      introduction[1].textContent = "To investigate, I interviewed students who play kendama and students who do not. Their experiences suggested that time, existing commitments, and exposure to kendama may help explain the difference.";
+    }
+    if (introduction[2]) {
+      introduction[2].textContent = "The interviews are a snapshot of the students I spoke with, not a rule that applies to everyone.";
+    }
+    setText("#intro aside p:last-child", "Kendama combines けん (ken, the handle) and 玉 (tama, the ball)—a simple name for a toy that takes practice, timing, and patience.");
     setText("#anatomy h2", "Meet the parts of the kendama");
     setText("#anatomy h2 + p", "Each part has a purpose in both balance and catching.");
     setText("#history h2", "A small toy with a long history");
@@ -475,7 +487,14 @@
     setText("#play h2", "Try a catch");
     setText("#play h2 + p", "Choose a landing spot and time the ball's return.");
     setText("#science h2", "Why it works");
-    setText("#today h2", "Kendama today");
+    setText("#today h2", "What students told me");
+    const interviewFindings = $$("#today .space-y-5 > p");
+    if (interviewFindings[0]) {
+      interviewFindings[0].textContent = "Juniors and seniors I interviewed often said they already had activities and responsibilities taking up their time. With a full schedule, starting a new hobby like kendama felt harder to fit in.";
+    }
+    if (interviewFindings[1]) {
+      interviewFindings[1].textContent = "Younger students described being more open to exploring new interests. Seeing kendama often on social media—and noticing how popular it had become—made some curious to try it. Together, these interviews suggest that available time and social exposure may influence who takes up the hobby.";
+    }
     setText("#quiz h2", "Test your kendama knowledge");
     setText("#quiz h2 + p", "Choose an answer for each question, then use Start again to reset.");
   }
