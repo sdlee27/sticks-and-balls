@@ -282,6 +282,7 @@
     let ballY = 318;
     let ballX = 346;
     let vy = 0;
+    let vx = 0;
     let active = false;
     let keys = {};
     let lastTime = 0;
@@ -290,18 +291,22 @@
     const groups = $$("g", svg);
     const ken = groups.find(g => g.getAttribute("transform") === "translate(300 0)");
     const ball = groups.find(g => g.getAttribute("transform") === "translate(346 318)");
+    const string = $("path[fill='none']", svg);
 
     function setStatus(text) { if (status) status.textContent = text; }
 
     function targetPoint() {
-      if (target === "Big cup") return { x: kenX - 4, y: 236 };
-      if (target === "Small cup") return { x: kenX + 38, y: 196 };
-      return { x: kenX, y: 115 };
+      if (target === "Big cup") return { x: kenX, y: 226 };
+      if (target === "Small cup") return { x: kenX + 36, y: 226 };
+      return { x: kenX, y: 142 };
     }
 
     function updatePositions() {
       if (ken) ken.setAttribute("transform", `translate(${kenX} 0)`);
       if (ball) ball.setAttribute("transform", `translate(${ballX} ${ballY})`);
+      if (string) {
+        string.setAttribute("d", `M ${kenX} 264 Q ${(kenX + ballX) / 2 + 18} ${(264 + ballY) / 2} ${ballX} ${ballY}`);
+      }
     }
 
     function miss() {
@@ -312,6 +317,7 @@
       ballY = 318;
       ballX = kenX + 46;
       vy = 0;
+      vx = 0;
       updatePositions();
     }
 
@@ -326,6 +332,7 @@
       ballX = point.x;
       ballY = point.y;
       vy = 0;
+      vx = 0;
       updatePositions();
       clearTimeout(returnTimer);
       returnTimer = setTimeout(() => {
@@ -343,6 +350,7 @@
       ballX = kenX + 46;
       ballY = 318;
       vy = -430;
+      vx = -30;
       setStatus("Ball up — get underneath it!");
     }
 
@@ -356,13 +364,11 @@
       if (active) {
         vy += 520 * dt;
         ballY += vy * dt;
-        ballX = kenX + 46;
+        ballX += vx * dt;
         const point = targetPoint();
-        if (ballY < 250) ballX += Math.sin(time / 180) * 4;
-
-        if (ballY >= point.y - 18 && ballY <= point.y + 35) {
-          const tolerance = target === "Spike" ? 24 : target === "Small cup" ? 34 : 48;
-          if (Math.abs(ballX - point.x) < tolerance) catchBall();
+        if (vy > 0 && ballY >= point.y - 12 && ballY <= point.y + 12) {
+          const tolerance = target === "Spike" ? 24 : target === "Small cup" ? 36 : 38;
+          if (Math.abs(ballX - point.x) <= tolerance) catchBall();
         }
         if (ballY > 385) miss();
         updatePositions();
@@ -394,7 +400,7 @@
     svg.addEventListener("pointerdown", pullBall);
     window.addEventListener("keydown", event => {
       if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-        event.preventKey = true;
+        event.preventDefault();
         keys[event.key] = true;
       }
       if (event.code === "Space") {
