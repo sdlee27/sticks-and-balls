@@ -464,17 +464,25 @@
   }
 
   function initContent() {
-    setText("#top p.mt-6", "A student interview project exploring why kendama seems to catch on more with younger high school students than with juniors and seniors.");
+    setText("#top p.mt-6", "A student interview project investigating why Kendama is more popular among young high school students than with Juniors and Seniors");
     setText("#intro h2", "Why are kendamas more popular with younger students?");
-    const introduction = $$("#intro .space-y-5 > p");
-    if (introduction[0]) {
-      introduction[0].textContent = "This project explores why kendamas seem more popular with younger high school students than with juniors and seniors.";
-    }
-    if (introduction[1]) {
-      introduction[1].textContent = "To investigate, I interviewed students who play kendama and students who do not. Their experiences suggested that time, existing commitments, and exposure to kendama may help explain the difference.";
-    }
-    if (introduction[2]) {
-      introduction[2].textContent = "The interviews are a snapshot of the students I spoke with, not a rule that applies to everyone.";
+    const introductionContainer = $("#intro .space-y-5");
+    const introduction = [
+      "The results might leave you surprised or might not.",
+      "This project is a deep dive on the investigation of the reason behind why Kendamas are much more popular among the younger high schoolers who are either Freshmen or Sophomores rather than being popular to all Academy grade levels.",
+      "In order to conduct this investigation, I went up to a lot of students who were playing with Kendamas (most were Sophomores and Freshmen) to ask what sparked their interest into playing with the Kendama. Another thing that was done for the investigation was the questioning to several Juniors and Seniors on why they didn't hop on the trend of playing with the Kendama.",
+      "But before we find the results of the investigation here are some interesting facts about the Kendama."
+    ];
+    if (introductionContainer) {
+      let paragraphs = $$(":scope > p", introductionContainer);
+      introduction.forEach((text, index) => {
+        if (!paragraphs[index]) {
+          paragraphs[index] = document.createElement("p");
+          introductionContainer.appendChild(paragraphs[index]);
+        }
+        paragraphs[index].textContent = text;
+      });
+      paragraphs.slice(introduction.length).forEach(paragraph => paragraph.remove());
     }
     setText("#intro aside p:last-child", "Kendama combines けん (ken, the handle) and 玉 (tama, the ball)—a simple name for a toy that takes practice, timing, and patience.");
     setText("#anatomy h2", "Meet the parts of the kendama");
