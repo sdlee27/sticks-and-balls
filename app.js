@@ -14,15 +14,15 @@
     if (!section) return;
 
     const parts = {
-      tama: { label: "Tama · 玉", name: "Ball", summary: "The tama is the wooden ball that is thrown and caught.", detail: "It is tied to the ken by a string and has a small hole used for spike catches. A balanced tama helps the kendama swing smoothly." },
+      tama: { label: "Tama · 玉", name: "Ball", summary: "The tama is the wooden ball that is thrown and caught.", detail: "It is tied to the ken by a string and has a small hole used for spike catches. A balanced tama helps the Kendama swing smoothly." },
       ana: { label: "Ana · 穴", name: "Hole", summary: "The ana is the hollow used to catch the tama on the ken.", detail: "The player aims the spike into the hole. This is the final landing point in the classic Tomeken trick." },
-      kensaki: { label: "Ken-saki · 剣先", name: "Spike", summary: "The pointed spike fits into the hole in the ball.", detail: "The spike requires the most precise alignment of all the catching surfaces." },
+      kensaki: { label: "Kensaki · 剣先", name: "Spike", summary: "The pointed spike fits into the hole in the ball.", detail: "The spike requires the most precise alignment of all the catching surfaces." },
       ozara: { label: "Ōzara · 大皿", name: "Big cup", summary: "The wide cup is the most forgiving place to catch the ball.", detail: "It is usually the first target beginners learn, also called the ōzara." },
       kozara: { label: "Kozara · 小皿", name: "Small cup", summary: "The small cup sits opposite the big cup.", detail: "The kozara is narrower and sits higher on the cross piece, making catches more precise." },
       sarado: { label: "Sarado · 皿胴", name: "Cross piece", summary: "The sarado is the cup-bearing top section of the ken.", detail: "It joins the handle and holds the big cup, small cup, and base cup catch points." },
       ken: { label: "Ken · 剣", name: "Handle", summary: "The handle provides a grip and connects to the spike and base cup.", detail: "The handle is held in one hand as the player pulls the ball upward and guides the ken underneath." },
       chuzara: { label: "Chūzara · 中皿", name: "Base cup", summary: "The base cup sits at the end of the handle.", detail: "Chūzara catches are less common in beginner routines but are part of intermediate combinations." },
-      ito: { label: "Ito · 糸", name: "String", summary: "The string connects the ball to the handle.", detail: "The string gives the tama controlled momentum and keeps it attached to the kendama." }
+      ito: { label: "Ito · 糸", name: "String", summary: "The string connects the ball to the handle.", detail: "The string gives the tama controlled momentum and keeps it attached to the Kendama." }
     };
 
     const mapToButton = {
@@ -31,7 +31,7 @@
       chuzara: "Base cup", ito: "String"
     };
 
-    const buttons = $$("[aria-label='Parts of a kendama'] button", section);
+    const buttons = $$("[aria-label='Parts of a Kendama'] button", section);
     const svgParts = $$("[data-part]", section);
     const detail = $(".bg-card.p-6.shadow-paper", section);
 
@@ -87,13 +87,13 @@
     if (!section) return;
 
     const entries = [
-      ["1585", "A cup-and-ball toy arrives in Japan", "The bilboquet—a cup-and-ball game—was introduced to Japan during the Edo period. Japanese players adapted its wooden shape and techniques."],
-      ["1777", "The name Kendama appears", "The word kendama is commonly linked to the Japanese phrase meaning sword and ball. Its name reflects the spike-and-ball action."],
+      ["1585", "A cup-and-ball toy arrives in Japan", "The bilboquet, a cup and ball game, was introduced to Japan during the Edo period. Japanese players adapted its wooden shape and techniques."],
+      ["1777", "The name Kendama appears", "The word Kendama is commonly linked to the Japanese phrase meaning sword and ball. Its name reflects the spike and ball action."],
       ["1876", "A Japanese maker records its design", "Kendama developed recognizable regional forms in Japan, with a handle, cross piece, and connected ball."],
       ["1918", "The modern shape is established", "The three-cup and spike design became popular in Japan. Schools and toy companies helped standardize play."],
       ["1921", "The Japan Kendama Association is founded", "Organization and common rules helped competitive players share trick names and recognize official techniques."],
-      ["1975", "The first kendama championship", "Competitive kendama grew in popularity as players began documenting combinations and judging consistent catches."],
-      ["2014", "The first Kendama World Cup", "The inaugural World Cup in Hatsukaichi brought international competitors together and accelerated kendama's global community."]
+      ["1975", "The first Kendama championship", "Competitive Kendama grew in popularity as players began documenting combinations and judging consistent catches."],
+      ["2014", "The first Kendama World Cup", "The inaugural World Cup in Hatsukaichi brought international competitors together and accelerated the Kendama's global community."]
     ];
 
     const buttons = $$("ol button", section);
@@ -151,11 +151,11 @@
       ["Intermediate", "Moshikame", "Moshikame", "Alternate between the big and small cups without stopping.", ["Catch in the big cup.", "Flip the ball toward the small cup.", "Repeat each catch smoothly."]],
       ["Intermediate", "Tomeken", "Spike", "Land the spike directly in the hole in the ball.", ["Stabilize the ken.", "Lift the ball vertically.", "Lower the spike into the hole."]],
       ["Intermediate", "Nihon Isshū", "Around Japan", "Visit the big cup, small cup, and base cup in sequence.", ["Start in the big cup.", "Move through the small cup.", "Finish in the base cup."]],
-      ["Intermediate", "Hikōki", "Airplane", "Hold the kendama horizontally and balance the ball.", ["Set the spike and ball apart.", "Tilt the ken level.", "Balance the ball with the string."]],
+      ["Intermediate", "Hikōki", "Airplane", "Hold the Kendama horizontally and balance the ball.", ["Set the spike and ball apart.", "Tilt the ken level.", "Balance the ball with the string."]],
       ["Advanced", "Furiken", "Swing Spike", "Swing the ball around the ken and catch it on the spike.", ["Begin with the ball hanging below.", "Swing the ball around the side.", "Meet the spike with the hole."]],
       ["Advanced", "Sekai Isshū", "Around the World", "Combine every cup and the spike in one route.", ["Catch the big cup.", "Visit both small targets.", "Finish with a spike catch."]],
-      ["Advanced", "Tōdai", "Lighthouse", "Balance the ball while holding the kendama in a vertical pose.", ["Place the ball on the spike.", "Slow the swing.", "Hold the ken upright."]],
-      ["Advanced", "Uguisu", "Bird", "Cross the kendama and ball in a low, controlled figure-eight.", ["Build momentum with a short swing.", "Cross the string over the spike.", "Land the ball and stabilize."]]
+      ["Advanced", "Tōdai", "Lighthouse", "Balance the ball while holding the Kendama in a vertical pose.", ["Place the ball on the spike.", "Slow the swing.", "Hold the ken upright."]],
+      ["Advanced", "Uguisu", "Bird", "Cross the Kendama and ball in a low, controlled figure eight.", ["Build momentum with a short swing.", "Cross the string over the spike.", "Land the ball and stabilize."]]
     ];
 
     const trickItems = $$("#tricks ul.mt-6 > li");
@@ -220,7 +220,7 @@
     const questions = [
       ["Which year marks the first Kendama World Cup?", ["1585", "1975", "2014", "2021"], 2],
       ["What is the Japanese name for the ball?", ["Ken", "Tama", "Sarado", "Ito"], 1],
-      ["Which kendama part is the large cup called?", ["Kozara", "Chūzara", "Ōzara", "Ken-saki"], 2],
+      ["Which Kendama part is the large cup called?", ["Kozara", "Chūzara", "Ōzara", "Kensaki"], 2],
       ["What connects the tama to the ken?", ["A peg", "A magnet", "A spring", "A string"], 3],
       ["Which part fits into the hole in the ball?", ["Spike", "Base cup", "Small cup", "Handle"], 0],
       ["What does Spike catch test most?", ["Team play", "Precise alignment", "Ball color", "String length"], 1]
@@ -233,7 +233,7 @@
     function updateScore() {
       const answered = answers.filter(answer => answer !== null).length;
       const status = $("p[aria-live='polite']", section);
-      if (status) status.textContent = `${answered} of ${cards.length} answered${answered === cards.length ? " — quiz complete" : ""}`;
+      if (status) status.textContent = `${answered} of ${cards.length} answered${answered === cards.length ? ", quiz complete" : ""}`;
       if (reset) reset.disabled = answered === 0;
     }
 
@@ -399,7 +399,7 @@
       ballY = 318;
       vy = -430;
       vx = -30;
-      setStatus("Ball up — get underneath it!");
+      setStatus("Ball up, get underneath it!");
     }
 
     function animate(time) {
@@ -464,8 +464,13 @@
   }
 
   function initContent() {
+    document.title = "Sticks and Balls, An in-depth look at the Kendama";
+    const metaDescription = $('meta[name="description"]');
+    if (metaDescription) metaDescription.setAttribute("content", "A student interview project on why Kendamas are popular with younger high school students.");
+    const ogDescription = $('meta[property="og:description"]');
+    if (ogDescription) ogDescription.setAttribute("content", "A student interview project on why Kendamas are popular with younger high school students.");
     setText("#top p.mt-6", "A student interview project investigating why Kendama is more popular among young high school students than with Juniors and Seniors");
-    setText("#intro h2", "Why are kendamas more popular with younger students?");
+    setText("#intro h2", "Why are Kendamas more popular with younger students?");
     const introductionContainer = $("#intro .space-y-5");
     const introduction = [
       "The results might leave you surprised or might not.",
@@ -484,26 +489,60 @@
       });
       paragraphs.slice(introduction.length).forEach(paragraph => paragraph.remove());
     }
-    setText("#intro aside p:last-child", "Kendama combines けん (ken, the handle) and 玉 (tama, the ball)—a simple name for a toy that takes practice, timing, and patience.");
-    setText("#anatomy h2", "Meet the parts of the kendama");
+    setText("#intro aside p:last-child", "Kendama combines けん (ken, the handle) and 玉 (tama, the ball), a simple name for a toy that takes practice, timing, and patience.");
+    setText("#anatomy h2", "Meet the parts of the Kendama");
     setText("#anatomy h2 + p", "Each part has a purpose in both balance and catching.");
     setText("#history h2", "A small toy with a long history");
-    setText("#history h2 + p", "Follow seven key moments in kendama's journey from Europe to Japan and around the world.");
-    setText("#making h2", "How the kendama is made");
-    setText("#tricks h2", "Learn twelve kendama tricks");
+    setText("#history h2 + p", "Follow the seven important moments in the Kendama's Journey from Europe to Japan and to all around the world.");
+    setText("#making h2", "How the Kendama is made");
+    const makingText = $$("#making .space-y-5 > p");
+    if (makingText[0]) {
+      makingText[0].textContent = 'In modern times, Kendamas are being made through the traditional woodturning technique called "Hatsukaichi Rokuro" which originates from Hatsukaichi City, a famous center for their timber collection.';
+    }
+    if (makingText[1]) {
+      makingText[1].textContent = "In order to create the Kendama, Artisans shape the blocks of wood to form the Ken, Sarado, and Tama. Then they combine the Ken and Sarado which are then combined with the Tama using a string.";
+    }
+    const woodNotes = $$("#making ul li");
+    if (woodNotes[0]) woodNotes[0].querySelector("span:last-child").textContent = "Beech wood is the most commonly used wood for the creation of the Kendama.";
+    if (woodNotes[1]) woodNotes[1].querySelector("span:last-child").textContent = "Cherry wood isn't as commonly used as Beech wood even though the prices are comparable because it is a lighter wood material which might be appealing to only some.";
+    if (woodNotes[2]) woodNotes[2].querySelector("span:last-child").textContent = "Maple wood is not as commonly used as Beech wood but very much liked because of its hardness and durability, however it is generally more expensive.";
+    setText("#tricks h2", "Learn twelve Kendama tricks");
     setText("#tricks h2 + p", "Start with one-cup catches, then build combinations and master the spike.");
     setText("#play h2", "Try a catch");
     setText("#play h2 + p", "Choose a landing spot and time the ball's return.");
-    setText("#science h2", "Why it works");
-    setText("#today h2", "What students told me");
+    setText("#science h2", "Why it's popular");
+    const scienceCards = $$("#science .rounded-xl.bg-card");
+    if (scienceCards[0]) {
+      const heading = $("h3", scienceCards[0]);
+      const copy = $("p:last-child", scienceCards[0]);
+      if (heading) heading.textContent = "Challenging";
+      if (copy) copy.textContent = "The Kendama is a very challenging hobby because it tests your ability to focus and get the timing just right which is also the reason why it is so appealing since many love a good challenge.";
+    }
+    if (scienceCards[1]) {
+      const heading = $("h3", scienceCards[1]);
+      const copy = $("p:last-child", scienceCards[1]);
+      if (heading) heading.textContent = "Skills";
+      if (copy) copy.textContent = "The Kendama is a hobby that makes you improve in the skill of hand eye coordination which allows your mind to fully connect with your body which might be an appealing skill to improve on for some.";
+    }
+    if (scienceCards[2]) {
+      const heading = $("h3", scienceCards[2]);
+      const copy = $("p:last-child", scienceCards[2]);
+      if (heading) heading.textContent = "Social media";
+      if (copy) copy.textContent = "The Kendama had a sudden uprise in popularity because of the clips of people doing crazy stunts and tricks with the Kendama which definitely influenced people to start participating in this hobby.";
+    }
+    const scienceLabel = $$("#science p").find(p => p.textContent.trim() === "Why it works");
+    if (scienceLabel) scienceLabel.textContent = "Why it's popular";
+    setText("#today h2", "What Students Told Me");
     const interviewFindings = $$("#today .space-y-5 > p");
     if (interviewFindings[0]) {
-      interviewFindings[0].textContent = "Juniors and seniors I interviewed often said they already had activities and responsibilities taking up their time. With a full schedule, starting a new hobby like kendama felt harder to fit in.";
+      interviewFindings[0].textContent = "After speaking with several Juniors and Seniors about why they decided not to participate in the Kendama trend, they often responded that it was because of their individual activities that they have already committed to, which made starting a new hobby like the Kendama, not an available option. However, for the Freshmen and Sophomores that I have talked to about why they started playing with the Kendama often responded with either them noticing the popularity of the Kendama in Social media or the introduction of the Kendama from their friends. When they were asked about the interference that the Kendama might have on their other activities, they responded that they didn't really have an activity that they were fully committed to which made starting the Kendama was no problem.";
     }
     if (interviewFindings[1]) {
-      interviewFindings[1].textContent = "Younger students described being more open to exploring new interests. Seeing kendama often on social media—and noticing how popular it had become—made some curious to try it. Together, these interviews suggest that available time and social exposure may influence who takes up the hobby.";
+      interviewFindings[1].remove();
     }
-    setText("#quiz h2", "Test your kendama knowledge");
+    const todayStats = $("#today dl");
+    if (todayStats) todayStats.remove();
+    setText("#quiz h2", "Test your Kendama knowledge");
     setText("#quiz h2 + p", "Choose an answer for each question, then use Start again to reset.");
   }
 
