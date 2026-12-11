@@ -284,6 +284,7 @@
     let vy = 0;
     let vx = 0;
     let active = false;
+    let caught = false;
     let keys = {};
     let lastTime = 0;
     let returnTimer = null;
@@ -292,20 +293,45 @@
     const ken = groups.find(g => g.getAttribute("transform") === "translate(300 0)");
     const ball = groups.find(g => g.getAttribute("transform") === "translate(346 318)");
     const string = $("path[fill='none']", svg);
+    const targetMarker = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    targetMarker.setAttribute("r", "11");
+    targetMarker.setAttribute("fill", "none");
+    targetMarker.setAttribute("stroke", "#c84e35");
+    targetMarker.setAttribute("stroke-width", "2");
+    targetMarker.setAttribute("stroke-dasharray", "3 3");
+    targetMarker.setAttribute("pointer-events", "none");
+    if (ball) svg.insertBefore(targetMarker, ball);
+
+    if (ken) {
+      const spike = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      spike.setAttribute("d", "M-5 230 L0 164 L5 230 Z");
+      spike.setAttribute("fill", "#80613c");
+      spike.setAttribute("stroke", "#20201d");
+      spike.setAttribute("stroke-opacity", "0.65");
+      spike.setAttribute("stroke-width", "1.5");
+      ken.appendChild(spike);
+    }
 
     function setStatus(text) { if (status) status.textContent = text; }
 
     function targetPoint() {
-      if (target === "Big cup") return { x: kenX, y: 226 };
-      if (target === "Small cup") return { x: kenX + 36, y: 226 };
+      if (target === "Big cup") return { x: kenX - 26, y: 204 };
+      if (target === "Small cup") return { x: kenX + 26, y: 204 };
       return { x: kenX, y: 142 };
     }
 
     function updatePositions() {
       if (ken) ken.setAttribute("transform", `translate(${kenX} 0)`);
       if (ball) ball.setAttribute("transform", `translate(${ballX} ${ballY})`);
+      const point = targetPoint();
+      targetMarker.setAttribute("cx", String(point.x));
+      targetMarker.setAttribute("cy", String(point.y));
       if (string) {
         string.setAttribute("d", `M ${kenX} 264 Q ${(kenX + ballX) / 2 + 18} ${(264 + ballY) / 2} ${ballX} ${ballY}`);
+        string.setAttribute("stroke", "#20201d");
+        string.setAttribute("stroke-opacity", "0.55");
+        string.setAttribute("stroke-width", "1.5");
+        string.setAttribute("stroke-linecap", "round");
       }
     }
 
@@ -314,6 +340,7 @@
       if (streakEl) streakEl.textContent = "0";
       setStatus("Miss! Try lining up the ken again.");
       active = false;
+      caught = false;
       ballY = 318;
       ballX = kenX + 46;
       vy = 0;
@@ -328,6 +355,7 @@
       if (bestEl) bestEl.textContent = String(best);
       setStatus(`Caught on the ${target.toLowerCase()}! Streak ${streak}.`);
       active = false;
+      caught = true;
       const point = targetPoint();
       ballX = point.x;
       ballY = point.y;
@@ -336,6 +364,7 @@
       updatePositions();
       clearTimeout(returnTimer);
       returnTimer = setTimeout(() => {
+        caught = false;
         ballY = 318;
         ballX = kenX + 46;
         updatePositions();
@@ -346,8 +375,10 @@
     function pullBall() {
       if (active) return;
       clearTimeout(returnTimer);
+      const point = targetPoint();
       active = true;
-      ballX = kenX + 46;
+      caught = false;
+      ballX = point.x + (target === "Spike" ? 27 : 40);
       ballY = 318;
       vy = -430;
       vx = -30;
@@ -372,8 +403,10 @@
         }
         if (ballY > 385) miss();
         updatePositions();
-      } else {
+      } else if (!caught) {
         ballX = kenX + 46;
+        updatePositions();
+      } else {
         updatePositions();
       }
       requestAnimationFrame(animate);
