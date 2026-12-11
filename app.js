@@ -31,7 +31,7 @@
       chuzara: "Base cup", ito: "String"
     };
 
-    const buttons = $$("[aria-label='Parts of a kendama'] button", section);
+    const buttons = $$("[aria-label='Parts of a Kendama'] button", section);
     const svgParts = $$("[data-part]", section);
     const detail = $(".bg-card.p-6.shadow-paper", section);
 
@@ -464,7 +464,7 @@
   }
 
   function initContent() {
-    document.title = "Sticks and Balls — An in-depth look at the Kendama";
+    document.title = "Sticks and Balls, An in-depth look at the Kendama";
     const metaDescription = $('meta[name="description"]');
     if (metaDescription) metaDescription.setAttribute("content", "A student interview project on why Kendamas are popular with younger high school students.");
     const ogDescription = $('meta[property="og:description"]');
