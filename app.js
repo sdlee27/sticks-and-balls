@@ -424,18 +424,7 @@
     setText("#quiz h2 + p", "Choose an answer for each question, then use Start again to reset.");
   }
 
-  function initInternalLinks() {
-    const originalSite = "https://kendama-quest-and-catch.lovable.app";
-    $$("a[href]").forEach(link => {
-      const url = new URL(link.getAttribute("href"), window.location.href);
-      if (url.origin === originalSite && url.hash) {
-        link.setAttribute("href", url.hash);
-      }
-    });
-  }
-
   function init() {
-    initInternalLinks();
     initContent();
     initAnatomy();
     initHistory();
